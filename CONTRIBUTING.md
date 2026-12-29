@@ -21,6 +21,8 @@ When a feature changes the expected behavior, update its test **in the same PR**
 
 Push fixes to `developer` even if the previous checks failed. The release PR uses the proposed game, tests, lockfile and workflow together. GitHub starts a new run for each revision. You can also run **Game tests** manually in [Actions](https://github.com/KZTP47/typepost/actions/workflows/tests.yml).
 
+To check an existing deployment, set `TYPEPOST_URL` to the published project root before running `npm run check`. The playthrough and save tests will open that address in fresh browser profiles. The other suites still check the local files. Leave this variable unset for development so the browser tests exercise your proposed changes.
+
 ## Release to players
 
 1. Push the changes to `developer`. Open the [developer to main comparison](https://github.com/KZTP47/typepost/compare/main...developer) and create the release PR. Keep it up to date with `main`.
