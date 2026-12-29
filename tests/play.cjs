@@ -134,6 +134,8 @@ async function layouts(browser) {
   const page = await browser.newPage({hasTouch:true, reducedMotion:'reduce'})
   page.on('pageerror', error => failures.push(error.message))
   await page.goto(entry)
+  // The Pages root redirects to the game. Wait for the editor on that page.
+  await page.waitForSelector('#answer')
   await page.evaluate(()=>document.fonts.ready)
   for(const [width,height,name] of [[1280,720,'laptop'],[850,768],[768,1024],[390,844,'mobile'],[320,640]]) {
     await page.setViewportSize({width,height})
