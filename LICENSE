@@ -1,0 +1,5 @@
+Typepost project notice
+
+The original source, lesson text and game materials are provided to the project owner. No general public license for these materials has been selected. This notice does not change the terms of third-party components.
+
+The two Game-Anything components in game/vendor use the MIT license. TypeScript uses Apache-2.0. QuickJS and quickjs-emscripten use the MIT license. Each distribution includes its notices in game/vendor. The three typefaces use the SIL Open Font License 1.1, with their notices in game/assets. See game/assets/manifest.json for illustration provenance.

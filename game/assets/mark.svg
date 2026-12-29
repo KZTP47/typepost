@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 66" fill="none">
+ <defs>
+  <linearGradient id="wing" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b3e4ff"/></linearGradient>
+  <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ffe4a8"/></linearGradient>
+ </defs>
+ <g stroke="#174378" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M37 33Q17 19 3 6Q1 20 12 26L7 25Q9 35 21 38L17 39Q22 47 36 45M59 33Q79 19 93 6Q95 20 84 26L89 25Q87 35 75 38L79 39Q74 47 60 45" fill="url(#wing)"/>
+  <path d="M12 26L25 32M21 38L28 39M84 26L71 32M75 38L68 39" stroke="#5282ad" stroke-width="1.7"/>
+  <rect x="22" y="21" width="52" height="36" rx="4" fill="url(#paper)"/>
+  <path d="M24 55L47 36L72 55" stroke="#c3864e" stroke-width="1.6"/>
+  <path d="M24 23L45 40Q48 42 51 40L72 23Q71 21 68 21H28Q25 21 24 23Z" fill="#fffffa" stroke="#925431" stroke-width="1.8"/>
+  <circle cx="48" cy="40" r="6" fill="#ff5742" stroke="#af302c" stroke-width="1.6"/>
+  <path d="M45 39Q46 36 49 37" stroke="#ffc697" stroke-width="2"/>
+ </g>
+</svg>

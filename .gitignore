@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.ga-workspace/
+.impeccable/
+/PRODUCT.md
+/DESIGN.md
+.env
+.env.*
+playwright-report/
+test-results/

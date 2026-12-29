@@ -1,0 +1,66 @@
+name: Release to main
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  source:
+    name: Check the release branch
+    runs-on: ubuntu-24.04
+    permissions: {}
+    timeout-minutes: 2
+    steps:
+      - name: Require this repository's developer branch
+        env:
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if [[ "$HEAD_REPOSITORY" != "$GITHUB_REPOSITORY" || "$HEAD_BRANCH" != "developer" ]]; then
+            echo "::error::Send feature changes to developer first. Only this repository's developer branch can release to main."
+            exit 1
+          fi
+
+  tests:
+    name: Test the proposed merge
+    needs: source
+    uses: ./.github/workflows/tests.yml
+
+  approval:
+    name: Owner approval
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    environment:
+      name: main-approval
+      deployment: false
+    steps:
+      - name: Record the reviewed revision
+        env:
+          REVISION: ${{ github.event.pull_request.head.sha }}
+        run: echo "Approved developer commit $REVISION for the merge tested at $GITHUB_SHA." >> "$GITHUB_STEP_SUMMARY"
+
+  gate:
+    # This name is the single required check in the main branch ruleset.
+    name: Typepost release gate
+    if: ${{ always() }}
+    needs: [source, tests, approval]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Require success from every dependency, including owner review
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key) = \(.value.result)"' <<< "$RESULTS"
+          jq -e 'length > 0 and all(.[]; .result == "success")' <<< "$RESULTS"

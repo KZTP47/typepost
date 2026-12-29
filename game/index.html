@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Typepost | Learn TypeScript with Kit</title>
+  <meta name="description" content="Deliver letters with a fox named Kit. Learn TypeScript, one short program at a time.">
+  <meta name="theme-color" content="#1c77b8">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/coast.png" as="image">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <div id="landscape" aria-hidden="true"></div>
+  <header>
+    <div class="brand"><img src="assets/mark.svg" alt="">Typepost</div>
+    <nav aria-label="Game controls">
+      <button data-action="map" aria-label="Route map" title="Route map"><span data-icon="map"></span><span class="caption">Route map</span></button>
+      <button data-action="album" aria-label="Stamp book" title="Stamp book"><span data-icon="album"></span><span class="caption">Stamp book</span></button>
+      <button data-action="sound" id="sound" aria-label="Sound"></button>
+      <button data-action="settings" aria-label="Settings" title="Settings"><span data-icon="cog"></span></button>
+    </nav>
+  </header>
+  <main>
+    <div class="conversation">
+      <img class="kit" alt="Kit, a fox mail carrier holding a letter" src="assets/fox.png">
+      <div class="bubble"><span class="nametag">Kit</span><div id="speech" role="status"></div></div>
+    </div>
+    <section class="desk" aria-labelledby="title">
+      <div class="sheet">
+        <section class="brief">
+          <div class="location" id="location"></div>
+          <h1 id="title" tabindex="-1"></h1>
+          <div id="goal"></div>
+          <div id="help"></div>
+        </section>
+        <section id="workspace" aria-label="TypeScript workbench"></section>
+      </div>
+    </section>
+    <div class="mail-flight" aria-hidden="true"><img src="assets/mark.svg" alt=""></div>
+  </main>
+  <aside id="storageNotice" role="status"></aside>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <noscript>Typepost needs JavaScript to check your code. Turn it on and open the game again.</noscript>
+  <script src="vendor/game-anything.js"></script>
+  <script src="route.js"></script>
+  <script src="coast.js"></script>
+  <script src="rail.js"></script>
+  <script src="town.js"></script>
+  <script src="night.js"></script>
+  <script src="letters.js"></script>
+  <script src="walkthroughs.js"></script>
+  <script src="checker-worker.js"></script>
+  <script src="checker.js"></script>
+  <script src="icons.js"></script>
+  <script src="game.js"></script>
+  <script src="menus.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "path": "coast.png",
+      "kind": "background",
+      "anchor": true,
+      "source": {
+        "kind": "generated",
+        "provider": "OpenAI ImageGen",
+        "license": "OpenAI terms",
+        "prompt": "Original production-quality anime painted background plate for a Japanese postal adventure game. Wide 16:9 horizontal landscape filling the image, no characters, no text, no interface. A glorious breezy summer day on a hillside path looking down across a bright turquoise bay in a small Japanese island town. Composition matters: The distant horizon of ocean crosses the upper third, at 32% height, lots of blue sunny sky with magnificent billowing cumulonimbus cloud shapes, a scattering of tiny soaring gulls. In the RIGHT THIRD at about 73% across stands a distinct small round white lighthouse with a scarlet cap on a green headland, clearly silhouetted against the blue sky. An intimate cluster of sunlit white stucco and ochre houses with varied red tiled roofs tuck down the green seaward slope beneath it. Three small white triangular sails on the beautiful glittering water in the middle, faint blue distant islands with atmospheric perspective. At the extreme LEFT EDGE the side of a local post office veranda with a vine-draped wooden eave, one traditional round red Japanese postbox, and a crooked wooden utility pole with a couple taut wires tracing out of frame. In foreground a low sunlit wooden rail and a sandy path to the sea down between lush windswept grasses and swaying white daisies. Keep the whole CENTER-LEFT in the middle distance quiet water and sky; an illustrated character will be placed there later. All the key storytelling is in the TOP HALF, as the bottom half will sit behind game dialogue. Deliberate art direction of a lovingly art-directed cel animated feature's background department circa 1997: opaque gouache poster paints on card, lyrical luminous colour, confident designed shadow masses, beautiful economical brushwork and crisp small architectural details. Airy cyan and cerulean, jade greens, sunflower and warm vermilion accents. A feeling of school holidays and the smell of salt air. No fake depth blur. No lens flare, no haze over the foreground, no filigree noise, no painterly mush, no 3D, no photos, no floating particles, no letters or words or signs."
+      }
+    },
+    {
+      "path": "fox.png",
+      "kind": "sprite",
+      "derivedFrom": "coast.png",
+      "source": {
+        "kind": "generated",
+        "provider": "OpenAI ImageGen",
+        "license": "OpenAI terms",
+        "prompt": "One absolutely charming original illustrated mascot character asset for an anime postal adventure video game, isolated on transparent background. A single cheerful little anthropomorphic orange red fox postman shown from WAIST UP, holding up a small ivory airmail letter near his cheek in his raised paw on the viewer's RIGHT. His face is turned slightly toward the right while making friendly eye contact with us. A confident warm, open smile with a small bit of pink tongue, a little black triangular nose. Very appealing compact chibi proportions, a big head, big triangular fluffy ears with chocolate tips, warm cream fur on the cheeks, fat tufts on each side, shiny dark chestnut oval eyes with painted little white highlights and expressive thin brows. A tilted navy blue mail carrier's peaked cap tucked between his ears, shiny dark visor, detailed small golden wing-envelope pin, crisp sky blue short-sleeve collared uniform shirt, dark sailor blue tie, a brown leather satchel strap diagonally across his chest. The held-up envelope has tiny alternating blue and red edge stripes and a scarlet wax seal, no writing. His other furry paw rests on his satchel strap. Small appealing asymmetry, the pose of a story character delighted to see a friend. Authentic flat 2-D ink outlines and cel painting with a strong line of action, beautifully varied dark warm line weight, bold clean flat fills and 2 sharply shaped cel shadow tones, delicate reflected sky light along the left edge, sunlight from upper right. Elegant and simple character design for a premium Japanese animated feature, high clarity and iconic at small sizes, just enough detail. No texture noise, no gradients over the face. Horizontal or square canvas with the entire bust, both ears and the envelope fully visible, minimum empty margins, clean cutoff at waist. No sticker edge, no outline in white, no frame, no environment, no shadow behind, no background, no letters or words, no watermark, no other characters, no humanoid fingers."
+      }
+    },
+    {
+      "path": "rail.png",
+      "kind": "background",
+      "derivedFrom": "coast.png",
+      "source": {
+        "kind": "generated",
+        "provider": "OpenAI ImageGen",
+        "license": "OpenAI terms",
+        "prompt": "Original production-quality anime painted background plate for a Japanese postal adventure game. Wide 16:9 horizontal landscape filling the image, no characters, no text, no interface. A charming, tiny hillside railway halt above a sea of yellow-green rice terraces one bright late summer afternoon. Our viewpoint from the shadow of a wooden platform shelter. Main focus on the RIGHT in the TOP HALF, a lovingly observed two-car cream and persimmon-orange electric train at the far end of the platform, angled toward us, two little round eyes for headlights and a single folded roof pantograph. Behind it magnificent overlapping arcs of green mountain scenery and a blue glinting river gorge with a graceful slender iron bridge way down in the valley. Big puffy clouds on a turquoise sky. A station clock and dark wood roof eaves at the top left corner, a bright yellow line and delicate cast shadows across the empty platform floor in the bottom half. Some tall sunflowers near the right edge. All key storytelling in the TOP HALF as the lower half will be covered with dialogue. Air and room across the middle. Art direction of a lovingly art-directed cel animated feature's background department circa 1997: opaque gouache poster paints on card, lyrical luminous colour, confident designed shadow masses, beautiful economical brushwork and crisp small architectural details. Airy cyan and cerulean, jade greens, sunflower and warm vermilion accents. A feeling of the last day of the summer holidays. No fake depth blur. No lens flare, no haze over the foreground, no filigree noise, no painterly mush, no 3D, no photos, no floating particles, no letters or words or signs."
+      }
+    },
+    {
+      "path": "town.png",
+      "kind": "background",
+      "derivedFrom": "coast.png",
+      "source": {
+        "kind": "generated",
+        "provider": "OpenAI ImageGen",
+        "license": "OpenAI terms",
+        "prompt": "Original production-quality anime painted background plate for a Japanese postal adventure game. Wide 16:9 horizontal landscape filling the image, no characters, no text, no interface. Autumn sunset over a beautiful Japanese island town on a small hill across a bay. Looking across rooftops and an expanse of luminous reflective peach water at a beautiful stone clock tower of the central post office at the right third rising clearly above the roofs, warm lights starting to turn on in the windows and on the riverbank, tiny canal boats and a stone arched bridge. A big elegant burgundy air mail dirigible with fins high in the tangerine and lilac sky above the city, surrounded by beautifully sparse glowing clouds. At the extreme left edge the silhouette of a leafy maple tree and a streetlamp on the promenade frame the picture. The lower half is the cobbles and terrace and canal overlooked by the scene. The key storytelling is in the TOP HALF, as the bottom half will sit behind game dialogue. Deliberate art direction of a lovingly art-directed cel animated feature's background department circa 1997: opaque gouache poster paints on card, lyrical luminous colour, confident designed shadow masses, beautiful economical brushwork and crisp small architectural details. Rich teal shadows, peach apricot, coral and honey clouds, sunset reflections. A feeling of the last post of the day. No fake depth blur. No lens flare, no haze over the foreground, no filigree noise, no painterly mush, no 3D, no photos, no floating particles, no letters or words or signs."
+      }
+    },
+    {
+      "path": "night.png",
+      "kind": "background",
+      "derivedFrom": "coast.png",
+      "source": {
+        "kind": "generated",
+        "provider": "OpenAI ImageGen",
+        "license": "OpenAI terms",
+        "prompt": "Original production-quality anime painted background plate for a Japanese postal adventure game. Wide 16:9 horizontal landscape filling the image, no characters, no text, no interface. Night mail delivery at a high mountain observatory on a small Japanese island. A beautiful nocturne. The dome of the observatory is the main focal point, in the RIGHT THIRD at 30% from the top of the image. Tiny telescope peeking from its open hatch, a cozy yellow glow in the windows like an invitation. Brightly lit by a luminous slender crescent moon in the top middle and bright scattered stars with a delicate band of milky way against the huge ink blue night sky. Our view from the top of a high winding path, silvery grass in the foreground, telephone wires from the far left, a few dark pines, looking down at the glimmer of the many warm lights of a tiny fishing village far below and the cobalt sea beyond with silver moonlight on the water. Scudding clouds, gorgeous layering of tonal values in blue and teal. All the key storytelling is in the TOP HALF, as the bottom half will sit behind game dialogue. Deliberate art direction of a lovingly art-directed cel animated feature's background department circa 1997: opaque gouache poster paints on card, lyrical luminous colour, confident designed shadow masses, beautiful economical brushwork and crisp small architectural details. Immense stillness, summer night nostalgia. No fake depth blur. No lens flare, no haze over the foreground, no filigree noise, no painterly mush, no 3D, no photos, no floating particles, no letters or words or signs."
+      }
+    },
+    {
+      "path": "stamps.png",
+      "kind": "ui",
+      "derivedFrom": "coast.png",
+      "source": {
+        "kind": "generated",
+        "provider": "OpenAI ImageGen",
+        "license": "OpenAI terms",
+        "prompt": "Asset sheet: perfect SQUARE image. Design a complete grid of SIXTEEN separate collectible postal vignettes as carefully illustrated tiny scenic emblems, EXACTLY FOUR equal columns by FOUR equal rows, with each square artwork going edge-to-edge up to the next square. No margins, no gutters, no white space, no graphic frames. Perfect straight aligned grid. Each painting exactly 25% of image width and height, with a large, simple, iconic central subject, isolated by its contrasting color. Intentionally sophisticated traditional Japanese travel stamp graphic art: flat blocks of luminous screen printed color, confident economical linework, subtle paper tooth, elegant colour palette, early 1990s Japanese animation background paintings simplified into beautiful travel illustration. Vary the colors and silhouettes. No text, numbers, symbols, postmarks, labels or decorative borders. No tilt. No words anywhere.\nTop row from left to right: 1. a white lighthouse with red cap over a cobalt sea, 2. a white sailboat over turquoise waves, 3. a round red Japanese postbox by the sea, 4. a white gull with spread wings on sky blue.\nSecond row: 1. a cream and orange train through green hills, 2. a big sunflower, 3. red iron railway bridge over a green river, 4. blue mountain above a Japanese village.\nThird row: 1. a red maple leaf on cream, 2. old stone clock tower against orange sunset, 3. a burgundy dirigible floating among pink clouds, 4. an arched stone bridge in evening light.\nBottom row: 1. a golden lantern among dark pines, 2. a silver crescent moon in blue velvet night over the sea, 3. white observatory dome at night with a telescope, 4. a beautiful ivory airmail envelope with red wax seal and two golden wings against a bright blue sky. \nPerfect 4 by 4 array of square paintings."
+      }
+    },
+    {
+      "path": "nunito.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/nunito",
+        "author": "Nunito Project Authors",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "nunito-LICENSE.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/nunito",
+        "author": "Nunito Project Authors",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "jetbrains-mono.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/jetbrains-mono",
+        "author": "JetBrains Mono Project Authors",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "jetbrains-mono-LICENSE.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/jetbrains-mono",
+        "author": "JetBrains Mono Project Authors",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "lobster.woff2",
+      "kind": "font",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/lobster",
+        "author": "Lobster Project Authors",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "lobster-LICENSE.txt",
+      "kind": "reference",
+      "source": {
+        "kind": "reuse",
+        "url": "https://fontsource.org/fonts/lobster",
+        "author": "Lobster Project Authors",
+        "license": "OFL-1.1"
+      }
+    },
+    {
+      "path": "mark.svg",
+      "kind": "icon",
+      "source": {
+        "kind": "code",
+        "license": "own"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "typepost",
+  "title": "Typepost",
+  "version": "1.0.0",
+  "genre": {"en":"Programming puzzle adventure"},
+  "domain": "TypeScript",
+  "entry": "game/index.html",
+  "license": {"code":"LicenseRef-Typepost","file":"LICENSE"},
+  "art": {"line":"gen"},
+  "platforms": ["desktop", "phone"],
+  "viewport": {"width": 1440, "height": 900},
+  "orientation": "any",
+  "play": {
+    "mode": "open",
+    "steps": [
+      {"click": "[data-drag-id='1']", "expect": "I can read Pip on the envelope. Send it when you’re ready."},
+      {"click": "[data-action='send']", "expect": "Letter delivered"},
+      {"click": "[data-action='next']", "expect": "Three stamps"},
+      {"click": "[data-action='hint']", "expect": "A hint from Kit"},
+      {"click": "dialog [data-action='reveal']", "expect": "One way to write it"}
+    ]
+  },
+  "audio": {"mode": "on-start", "music": false}
+}
