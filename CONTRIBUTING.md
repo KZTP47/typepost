@@ -8,10 +8,9 @@ Use `developer` for game changes, dependency updates and tests. If you have writ
 git fetch origin
 git switch developer
 git pull --ff-only origin developer
-git merge origin/main
 ```
 
-The last command brings in the previous release commit. If the branches have diverged, resolve conflicts on `developer`. Keep the branch after merging. Deletion and force pushes are blocked on both long-lived branches.
+Keep the branch after merging. Deletion and force pushes are blocked on both long-lived branches. If your local branch has unpublished work and the pull stops, keep your changes and merge `origin/developer` locally before pushing.
 
 ## Run and maintain the tests
 
@@ -28,7 +27,23 @@ To check an existing deployment, set `TYPEPOST_URL` to the published project roo
 1. Push the changes to `developer`. Open the [developer to main comparison](https://github.com/KZTP47/typepost/compare/main...developer) and create the release PR. Keep it up to date with `main`.
 2. **Release to main** checks that the source is exactly `KZTP47/typepost:developer`. It tests GitHub’s proposed merge. Standalone development runs and branches named `developer` on forks cannot satisfy the release workflow.
 3. **KZTP47** reviews the diff and the test results. Open the waiting [release run](https://github.com/KZTP47/typepost/actions/workflows/release.yml), choose **Review deployments**, select **main-approval** and approve it. This step records permission to merge. The game goes live only after the merge. The owner can do this for a PR they opened themselves.
-4. Wait for **Typepost release gate** to turn green. KZTP47 can then merge the PR on GitHub. GitHub Pages republishes [the game](https://kztp47.github.io/typepost/). Bring `main` back into `developer` before the next release.
+4. Wait for **Typepost release gate** to turn green. KZTP47 can then merge the PR on GitHub. GitHub Pages republishes [the game](https://kztp47.github.io/typepost/). The [sync workflow](https://github.com/KZTP47/typepost/actions/workflows/sync-developer.yml) brings `developer` up to the merge commit automatically.
+
+## What happens after a merge
+
+GitHub creates one extra commit on `main` to record the merge. The sync job moves `developer` forward to that commit if its files match and it still points at the exact revision you released. GitHub checks the expected revision again when applying the update. The job never force pushes.
+
+If someone pushes new work first, the sync stops and keeps that work. If GitHub then shows `developer` behind `main`, bring the release into your work before the next PR. Start with a clean working tree and run the following commands.
+
+```sh
+git switch developer
+git fetch origin
+git merge origin/developer
+git merge origin/main
+git push origin developer
+```
+
+Resolve any merge conflicts on `developer` before continuing. If you have local changes you want to keep, commit them before starting these steps.
 
 ## If a release is blocked
 

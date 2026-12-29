@@ -13,7 +13,7 @@ Open [game/index.html](game/index.html) in a browser with JavaScript, Web Worker
 
 ## Releases
 
-GitHub Pages serves the root of `main`. Work on `developer` or send a feature PR there. Only a PR from this repository’s `developer` branch can release to `main`. The game tests run on the proposed merge. KZTP47 reviews that revision in Actions and merges the PR. See the [release and test guide](CONTRIBUTING.md) for the steps, including how to replace an outdated test.
+GitHub Pages serves the root of `main`. Work on `developer` or send a feature PR there. Only a PR from this repository’s `developer` branch can release to `main`. The game tests run on the proposed merge. KZTP47 reviews that revision in Actions and merges the PR. After release, GitHub syncs `developer` automatically unless new work has arrived. See the [release and test guide](CONTRIBUTING.md) for the steps, including how to replace an outdated test.
 
 To serve a copy, keep `index.html`, `.nojekyll` and the complete `game/` folder together at the publishing root. The site uses relative URLs, including at project paths like `/typepost/`. See GitHub’s [branch publishing settings](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
