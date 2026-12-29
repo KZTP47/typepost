@@ -30,9 +30,9 @@ function startChecker() {
   ].join('\n')
   let previousProgram
 
-  function compile(source, contracts) {
+  function compile(source, contracts, playground = false) {
     const usesImport = source.startsWith('import ')
-    const checks = assertions + '\n' + contracts
+    const checks = (playground ? '' : assertions + '\n') + contracts
     // Imported names are private to the importing file.
     const delivery = files['delivery.ts'] = parse('delivery.ts', usesImport ? source + '\n' + checks : source)
     function bypassesCheck(node) {
@@ -40,7 +40,7 @@ function startChecker() {
       if (ts.isAsExpression(node) || ts.isTypeAssertionExpression(node)) return node.type.getText(delivery) !== 'const'
       return ts.forEachChild(node, bypassesCheck)
     }
-    if (/@ts-(ignore|nocheck|expect-error)/.test(source) || bypassesCheck(delivery)) {
+    if (!playground && (/@ts-(ignore|nocheck|expect-error)/.test(source) || bypassesCheck(delivery))) {
       return { issue: 'guard', detail: 'Keep the type checks switched on. Use a specific type or narrow the value before using it.' }
     }
     const tests = files['checks.ts'] = parse('checks.ts', usesImport ? '' : checks)
@@ -57,7 +57,7 @@ function startChecker() {
     return { javascript: ts.transpileModule(source, { compilerOptions: options }).outputText }
   }
 
-  async function run(javascript, probe, expected) {
+  async function run(javascript, probe, expected, outputLimit = 2000, includeLog = false) {
     const machine = await engine
     const context = machine.newContext()
     const runtime = context.runtime
@@ -69,8 +69,8 @@ function startChecker() {
       const execute = source => {
         const result = context.evalCode(source)
         if (result.error) {
-          result.error.dispose()
-          throw new Error('execution')
+          try { throw new Error(context.getString(result.error).slice(0, 240)) }
+          finally { result.error.dispose() }
         }
         try { return context.getString(result.value) }
         finally { result.value.dispose() }
@@ -82,19 +82,62 @@ function startChecker() {
         pending.error.dispose()
         throw new Error('jobs')
       }
-      const actual = execute('String(__receipt)')
-      return actual === JSON.stringify(expected) ? { ok: true, actual }
+      const actual = execute('String(__receipt).slice(0, ' + (outputLimit + 1) + ')')
+      if (actual.length > outputLimit) return {issue: 'limit', detail: 'Too much output. Try logging fewer values or drawing fewer frames.'}
+      const result = expected === undefined || actual === JSON.stringify(expected) ? { ok: true, actual }
         : { issue: 'output', actual: actual.slice(0, 160), expected: JSON.stringify(expected) }
-    } catch {
-      return { issue: 'runtime', detail: 'The sorter stopped before it got a result. Check that the code returns a value and any loop can finish.' }
+      if (includeLog) result.log = execute('String(__prints.join("\\n")).slice(0, 2000)')
+      return result
+    } catch (error) {
+      const detail = /interrupted|stack overflow|out of memory|jobs/.test(error.message)
+        ? 'The program reached its limit. Check that loops and recursive calls can finish.'
+        : 'The program stopped. ' + error.message
+      return {issue: 'runtime', detail}
     } finally { context.dispose() }
+  }
+
+  // Only plain data leaves the sandbox. Each challenge case gets its own fresh
+  // context, so mutating an input or a global cannot affect a later test.
+  async function testFunction(javascript, name, cases) {
+    const results = []
+    const source = toolsForStudio([]) + javascript
+    for (const {inputs, expected} of cases) {
+      const args = JSON.stringify(JSON.stringify(inputs))
+      const result = await run(source, name + '(...JSON.parse(' + args + '))', expected, 2000, true)
+      results.push(result)
+      if (result.issue && result.issue !== 'output') break
+    }
+    return {ok: results.every(test => test.ok), results}
+  }
+
+  function toolsForStudio(names) {
+    return [
+      'const __prints = [], __frames = [];',
+      'function __print(...values) {',
+      '  if (__prints.length >= 100) throw Error("Print at most 100 lines at a time.");',
+      '  __prints.push(values.map(value => {',
+      '    if (typeof value !== "object") return String(value);',
+      '    try { return JSON.stringify(value) } catch { return "[circular object]" }',
+      '  }).join(" "));',
+      '}',
+      'const console = {log: __print, warn: __print, error: __print};',
+      ...names.map(name => 'function ' + name + '(...args) {' +
+        'if (__frames.length >= 32) throw Error("Draw up to 32 pictures per run.");' +
+        '__frames.push([' + JSON.stringify(name) + ', ...JSON.parse(JSON.stringify(args))]); }')
+    ].join('\n') + '\n'
   }
 
   self.onmessage = async ({ data }) => {
     try {
-      const { source, contracts = '', probe, expected, examples = [] } = data
-      const result = compile(source, contracts)
+      const { source, contracts = '', probe, expected, examples = [], studio, cases } = data
+      const consoleTypes = 'declare const console: { log(...args: unknown[]): void; warn(...args: unknown[]): void; error(...args: unknown[]): void };\n'
+      const result = compile(source, (studio || cases ? consoleTypes : '') + contracts, !!studio)
       if (result.issue) return self.postMessage(result)
+      if (cases) return self.postMessage(await testFunction(result.javascript, data.name, cases))
+      if (studio) {
+        const output = await run(toolsForStudio(studio) + result.javascript, '({prints: __prints, frames: __frames})', undefined, 65536)
+        return self.postMessage(output.ok ? {ok: true, output: JSON.parse(output.actual)} : output)
+      }
       const base = probe ? await run(result.javascript, probe, expected) : { ok: true }
       if (!base.ok) return self.postMessage(base)
       for (const example of examples) {

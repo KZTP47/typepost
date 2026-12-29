@@ -9,14 +9,16 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/coast.png" as="image">
   <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="workbench.css">
 </head>
-<body>
+<body class="loading">
   <div id="landscape" aria-hidden="true"></div>
   <header>
     <div class="brand"><img src="assets/mark.svg" alt="">Typepost</div>
     <nav aria-label="Game controls">
       <button data-action="map" aria-label="Route map" title="Route map"><span data-icon="map"></span><span class="caption">Route map</span></button>
       <button data-action="album" aria-label="Stamp book" title="Stamp book"><span data-icon="album"></span><span class="caption">Stamp book</span></button>
+      <button data-action="saves" aria-label="Save progress" title="Save progress"><span data-icon="save"></span><span id="saveStatus" class="caption">Save</span></button>
       <button data-action="sound" id="sound" aria-label="Sound"></button>
       <button data-action="settings" aria-label="Settings" title="Settings"><span data-icon="cog"></span></button>
     </nav>
@@ -27,14 +29,25 @@
       <div class="bubble"><span class="nametag">Kit</span><div id="speech" role="status"></div></div>
     </div>
     <section class="desk" aria-labelledby="title">
-      <div class="sheet">
-        <section class="brief">
-          <div class="location" id="location"></div>
-          <h1 id="title" tabindex="-1"></h1>
-          <div id="goal"></div>
-          <div id="help"></div>
-        </section>
-        <section id="workspace" aria-label="TypeScript workbench"></section>
+      <div class="paper">
+        <div class="modeBar" role="group" aria-label="Game modes">
+          <button data-action="mode" data-mode="route"><span data-icon="mail"></span>Route</button>
+          <button data-action="mode" data-mode="typing"><span data-icon="keyboard"></span>Typing</button>
+          <button data-action="mode" data-mode="challenges"><span data-icon="code"></span><span class="fullName">Challenges</span><span class="shortName">Solve</span></button>
+          <button data-action="mode" data-mode="sorter"><span data-icon="parcel"></span>Sorter</button>
+          <button data-action="mode" data-mode="projects"><span data-icon="brush"></span>Projects</button>
+          <button data-action="mode" data-mode="playground"><span data-icon="terminal"></span><span class="fullName">Playground</span><span class="shortName">Lab</span></button>
+          <button data-action="daily" class="dailyButton"><span data-icon="calendar"></span>Daily <span id="dailyCount"></span></button>
+        </div>
+        <div class="sheet">
+          <section class="brief">
+            <div class="location" id="location"></div>
+            <h1 id="title" tabindex="-1"></h1>
+            <div id="goal"></div>
+            <div id="help"></div>
+          </section>
+          <section id="workspace" aria-label="TypeScript workbench"></section>
+        </div>
       </div>
     </section>
     <div class="mail-flight" aria-hidden="true"><img src="assets/mark.svg" alt=""></div>
@@ -53,7 +66,16 @@
   <script src="checker-worker.js"></script>
   <script src="checker.js"></script>
   <script src="icons.js"></script>
+  <script src="challenges.js"></script>
+  <script src="projects.js"></script>
+  <script src="progress.js"></script>
   <script src="game.js"></script>
+  <script src="backups.js"></script>
+  <script src="workbench.js"></script>
+  <script src="practice.js"></script>
+  <script src="sorter.js"></script>
+  <script src="previews.js"></script>
+  <script src="studio.js"></script>
   <script src="menus.js"></script>
 </body>
 </html>

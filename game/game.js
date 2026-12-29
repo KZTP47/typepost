@@ -4,7 +4,6 @@ const byId = id => document.getElementById(id)
 const desk = byId('workspace')
 const dialog = byId('dialog')
 const deliveries = route.flatMap(stop => stop.deliveries)
-const storageKey = 'typepost-journey-v1'
 const scenes = ['coast', 'rail', 'town', 'night']
 const escapeText = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const prose = text => escapeText(text).replace(/`([^`]+)`/g, '<code>$1</code>')
@@ -13,25 +12,19 @@ const photo = index => scenes[Math.floor(index / 4)]
 const button = (action, label, glyph, css = '') =>
   `<button data-action="${action}" class="${css}">${glyph ? icon(glyph) : ''}${label}</button>`
 
-function readSave() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey))
-    if (saved && Array.isArray(saved.delivered) && saved.drafts && typeof saved.drafts === 'object') return saved
-  } catch { /* Private browsing can block storage. Continue in memory. */ }
-  return { drafts: {}, delivered: [], sound: true, motion: !reduced.matches, writing: false }
+let journey, current, bag
+function restoreJourney(state) {
+  document.body.classList.remove('loading')
+  journey = state
+  current = deliveries.find(item => item.id === journey.current)
+  bag = GameAnything.makeBag({
+    containers: ['bag', 'delivered'].map(id => ({id, capacity: deliveries.length})),
+    items: deliveries.map(({id}) => ({id, location: journey.delivered.includes(id) ? 'delivered' : 'bag'}))
+  })
+  applyPreferences()
+  openMode(journey.mode, false, false)
 }
-const journey = readSave()
-let current = deliveries.find(item => item.id === journey.current) || deliveries[0]
-const bag = GameAnything.makeBag({
-  containers: ['bag', 'delivered'].map(id => ({id, capacity: deliveries.length})),
-  items: deliveries.map(({id}) => ({id, location: journey.delivered.includes(id) ? 'delivered' : 'bag'}))
-})
-function save() {
-  journey.delivered = bag.snapshot().items.filter(item => item.location === 'delivered').map(item => item.id)
-  journey.current = (won ? nextUnsent() : current).id
-  try { localStorage.setItem(storageKey, JSON.stringify(journey)) }
-  catch { byId('storageNotice').textContent = 'Saving is off in this browser. You can still play until you close this tab.' }
-}
+function save(flush = false) { return progressStore.write(journey, flush) }
 function delivered(item) { return journey.delivered.includes(item.id) }
 function earned(stop) { return stop.deliveries.every(delivered) }
 function totalAt(stop) { return stop.deliveries.filter(delivered).length }
@@ -98,9 +91,12 @@ function instructions() {
   return current.goal
 }
 
-function renderLesson(item = current, focus = false) {
+function renderLesson(item = current, focus = false, persist = true) {
   drag?.dispose()
   current = item
+  journey.mode = 'route'
+  journey.current = item.id
+  updateModeBar()
   won = false
   visibleChoices = !!item.pieces && !journey.writing
   const stop = stopHere()
@@ -113,7 +109,7 @@ function renderLesson(item = current, focus = false) {
   byId('help').innerHTML = button('guide', 'Walk me through it', 'book', 'link')
   byId('speech').textContent = greeting()
   renderWorkbench()
-  save()
+  if (persist) save()
   if (focus) {
     byId('title').focus({preventScroll: true})
     window.scrollTo(0, 0)
@@ -242,6 +238,8 @@ function complete(answer, result) {
   const hadStamp = earned(stop)
   const moved = bag.move(current.id, 'delivered')
   delete journey.drafts[current.id]
+  journey.delivered = bag.snapshot().items.filter(item => item.location === 'delivered').map(item => item.id)
+  journey.current = nextUnsent().id
   save()
   const newStamp = earned(stop) && !hadStamp
   const finished = journey.delivered.length === deliveries.length
@@ -257,15 +255,18 @@ function complete(answer, result) {
   const output = current.probe ? '<div class="result"><span>Result</span><code>' + escapeText(result.actual) + '</code></div>' : ''
   desk.innerHTML = `<div class="editor receipt"><div class="file">${icon('check')}${current.probe ? 'Delivery checked' : 'Type checks passed'}</div><div class="code">${codeRows(prepare(current,answer).source)}</div>${output}</div>
   <div class="actions">${newStamp || finished ? stamp(stopIndex()) : button('map','Route map','map','glass')}${action}</div>`
+  celebrate(moved.changed)
+  desk.querySelector('.primary').focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+function celebrate(firstTime) {
   clickSound('sent')
   const flight = document.querySelector('.mail-flight')
-  if (journey.motion && !reduced.matches && moved.changed) {
+  if (journey.motion && !reduced.matches && firstTime) {
     flight.animate([{transform:'translate(0, 0) scale(.6)',opacity:0},{opacity:1,offset:.12},
       {transform:'translate(-8vw, -24vh) rotate(-13deg)',opacity:1,offset:.46},
       {transform:'translate(22vw, -51vh) rotate(12deg) scale(.2)',opacity:0}], {duration:1050,easing:'ease-in-out'})
   }
-  desk.querySelector('.primary').focus({preventScroll:true})
-  window.scrollTo(0,0)
 }
 function nextUnsent() {
   const offset = deliveries.indexOf(current) + 1

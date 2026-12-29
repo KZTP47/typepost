@@ -9,7 +9,31 @@ Open [game/index.html](game/index.html) in a browser with JavaScript, Web Worker
 - Choose a code piece, drag it into the editor or type an answer. Press **Send letter** to check it. Enter submits a single line. Ctrl + Enter or Command + Enter submits several lines.
 - **Walk me through it** traces a concrete example. **Hint** gives a smaller nudge. Both offer a worked solution. There are no timers, lives or penalties.
 - **Route map** opens every topic. **Stamp book** shows replies. **Settings** can hide the suggested pieces so you write from the start.
-- Progress and drafts live in local storage for this browser and site. A local file and a published copy have separate saves. Clearing site data removes the save. Storage restrictions may limit a session to memory.
+
+Switch activities at any time. Select the active tab again to browse its list or guide.
+
+| Activity | What to try |
+| --- | --- |
+| **Route** | Learn one concept at a time with Kit. Visit any of the 16 stops or replay a delivery. |
+| **Typing** | Type any of 128 complete programs. The model points to the first mismatch. Hide it to practice from memory. |
+| **Challenges** | Search 64 problems by topic, difficulty and progress. Run the two examples or try your own JSON arguments. Submit for more cases, inspect the first mismatch and revisit your last accepted code. |
+| **Sorter** | Write the rule that sends eight parcels to the right bins. Watch them move, fix mistakes and start the next shift with a new rule. |
+| **Projects** | Work through eight three-step builds. Make postcards, train tickets, lantern signals, pixel art, a skyline, a sailing route, a forecast or a playable maze. |
+| **Playground** | Remix a project or start a named program. Print results with `console.log`, open the drawing guide or call a drawing function in a loop to make a flipbook. Save up to 24 programs and download TypeScript source. The drawing functions belong to Typepost. |
+
+On narrow screens, **Solve** opens Challenges and **Lab** opens the Playground. In Challenges, choose **Daily** for one easy, one medium and one hard problem. Submit all three on the same local calendar day to earn a postmark in the stamp book.
+
+In the full editor, **Ctrl + Enter** runs code or checks typing. **Ctrl + Shift + Enter** submits a challenge. **Tab** inserts two spaces. Press **Esc** then **Tab** to move focus out of the editor. On Mac, use **Command** instead of **Ctrl**.
+
+## Save and move progress
+
+Typepost autosaves your current activity, drafts, completed work, programs and settings in the browser. The disk button at the top shows save status. Open it or choose **Settings** then **Save progress or transfer JSON**.
+
+1. Choose **Save now** for a manual checkpoint or **Export JSON** for a file you can keep. The file contains your code and settings.
+2. To restore or move your work, choose **Import JSON**, select the file and review the counts. You can export your current progress before replacing it.
+3. Choose **Replace progress** to apply it. The save dialog can restore your previous progress until you reload or close the tab. Imported code runs only when you ask.
+
+The website and a local file have separate saves. Browser profiles and devices also have separate saves. Typepost reads existing route saves and keeps a recovery copy in browser storage when possible. If saving is blocked or another tab has changed your save, export your work before leaving. Clearing site data or closing a private session can remove browser copies. Keep a JSON backup for anything you want to keep long term.
 
 ## Releases
 
@@ -35,7 +59,10 @@ The build uses [HKUDS/Game-Anything](https://github.com/HKUDS/Game-Anything/tree
 - [route.js](game/route.js) defines the lessons and constructs checks. [coast.js](game/coast.js), [rail.js](game/rail.js), [town.js](game/town.js) and [night.js](game/night.js) contain the curriculum. The § symbol marks an editable gap.
 - [checker-worker.js](game/checker-worker.js) uses TypeScript 5.9.3 with strict checking and exact optional properties, along with ES2022 standard declarations. Type exercises use compile-time tests. Runtime exercises also run the transpiled answer in a separate QuickJS context with resource limits and test inputs. Some lessons intentionally exclude explicit type assertions and shortcuts that silence checking.
 - The challenges are small, focused programs. They use a finite set of examples. Passing those examples cannot establish every property of an arbitrary solution.
-- [game.js](game/game.js) handles the editor and progress. [menus.js](game/menus.js) contains the guide, stamp book and navigation. [letters.js](game/letters.js) contains Kit’s dialogue. [walkthroughs.js](game/walkthroughs.js) contains the worked steps.
+- [game.js](game/game.js) handles the route editor and deliveries. [menus.js](game/menus.js) contains the guide, stamp book and navigation. [letters.js](game/letters.js) contains Kit’s dialogue. [walkthroughs.js](game/walkthroughs.js) contains the worked steps.
+- [workbench.js](game/workbench.js) shares an editor across the other modes. [practice.js](game/practice.js) manages drills and the [challenge bank](game/challenges.js). [sorter.js](game/sorter.js) generates parcel batches and animates the results.
+- [studio.js](game/studio.js) runs [guided projects](game/projects.js) and free programs. [previews.js](game/previews.js) displays the validated frames and handles maze controls.
+- [progress.js](game/progress.js) validates saves, migrates existing route progress and uses local storage plus IndexedDB. [backups.js](game/backups.js) handles manual saves and JSON transfers.
 - The [asset manifest](game/assets/manifest.json) records the generated illustrations and typefaces. The winged envelope and interface symbols are local SVG artwork. Sound effects are brief, synthesized feedback for a selection or a successful delivery.
 - The official TypeScript Handbook explains [conditional types](https://www.typescriptlang.org/docs/handbook/2/conditional-types.html) and [mapped types](https://www.typescriptlang.org/docs/handbook/2/mapped-types.html) in more depth.
 
@@ -49,6 +76,6 @@ npx playwright install chromium
 npm run check
 ```
 
-The checks cover the asset manifest, the supplied answers, distractors, boundary cases, alternate solutions and loop interruption. The browser suite tests input, saves, the full route, the ending and five viewport widths. Set `TYPEPOST_OUT` to an absolute directory to keep its screenshots. The Pages suite uses a temporary loopback static server to check a repository-style prefix, verify checker startup and reject requests outside that prefix. It shuts down after the test. Use `npm run vendor` to rebuild the included runtime from the pinned packages and both Game-Anything kits.
+The checks cover the asset manifest, route answers and distractors, alternate solutions, loop interruption, challenge cases, sorting rules and every project step. The browser suite plays the full route, exercises all activities at phone, tablet and desktop widths, and checks autosave recovery, JSON transfer and blocked storage. Set `TYPEPOST_OUT` to an absolute directory to keep its screenshots. The Pages suite uses a temporary loopback static server to check a repository-style prefix, reopen the game, verify checker startup and reject requests outside that prefix. It shuts down after the test. Use `npm run vendor` to rebuild the included runtime from the pinned packages and both Game-Anything kits.
 
 A separate Game-Anything checkout with its dependencies installed can run `node harness/cli/ga.mjs verify <package-dir> --only packageSafety,assets,player`. Use a staging directory containing `ga.json`, `LICENSE` and `game/` for this check, with the path substituted for the placeholder. The optional GameHub community submission process has separate licensing requirements. No submission is needed to play or to host the site.
