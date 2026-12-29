@@ -28,7 +28,7 @@ const checkDelivery = (() => {
   return async function checkDelivery(task) {
     if (!await loadRuntime()) return {
       issue: 'loading',
-      detail: 'The code checker didn’t load. Your answer is safe. Choose Send letter to try loading it again.'
+      detail: 'The code checker didn’t load. Your code is still here. Try again to reload the checker.'
     }
     return new Promise(resolve => {
       const restart = () => {

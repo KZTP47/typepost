@@ -89,6 +89,28 @@ async function testPages() {
     }
     assert.deepEqual(errors,[])
     console.log('Static project subpath OK. No external requests. First delivery, reload, four scenes and stamp book verified.')
+
+    // Close the only game tab, reopen the published root and follow its redirect.
+    const profile = await browser.newContext()
+    const first = await profile.newPage()
+    await first.goto(base)
+    await first.fill('#answer', '"Pip"')
+    await first.click('[data-action=send]')
+    await first.waitForSelector('.receipt')
+    await first.click('[data-mode=playground]')
+    await first.fill('#source', 'console.log("Still here")')
+    await first.close()
+    const reopened = await profile.newPage()
+    await reopened.goto(base)
+    await reopened.waitForSelector('#source')
+    assert.equal(await reopened.inputValue('#source'), 'console.log("Still here")')
+    await reopened.click('[data-action=run-program]')
+    await reopened.waitForSelector('.consoleOutput')
+    assert.equal(await reopened.innerText('.consoleOutput'), 'Still here')
+    await reopened.click('[data-mode=route]')
+    assert.match(await reopened.innerText('#title'), /Three stamps/)
+    await profile.close()
+    console.log('Site root reopened in another tab with the route, current mode and program intact.')
   } finally { await browser.close() }
 }
 testPages().catch(error=>{console.error(error);process.exitCode=1}).finally(()=>server.close())

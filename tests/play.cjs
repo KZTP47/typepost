@@ -42,6 +42,7 @@ async function play(browser) {
   await page.waitForSelector('.receipt')
   await capture(page,'sent')
   await page.reload()
+  await page.waitForSelector('#answer')
   assert.match(await page.innerText('#title'),/Three stamps/)
   await page.fill('#answer', '2 + 1')
   await page.reload()
@@ -63,6 +64,7 @@ async function play(browser) {
   assert.equal(await page.locator('.piece').count(),3)
   await click('sound')
   await page.reload()
+  await page.waitForSelector('#answer')
   assert.equal(await page.getAttribute('#sound','aria-pressed'),'false')
   await click('settings')
   await page.locator('[data-setting="writing"]').uncheck()
@@ -93,6 +95,7 @@ async function play(browser) {
 
   await page.evaluate(()=>{localStorage.clear()})
   await page.reload()
+  await page.waitForSelector('#answer')
   await page.evaluate(()=>{ journey.motion = false; journey.sound = false })
   const itinerary = await page.evaluate(() => route.map(stop => stop.deliveries.map(lesson => lesson.id)))
   const allIds = itinerary.flat()

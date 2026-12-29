@@ -36,7 +36,8 @@ function showAlbum() {
   const line = completed === route.length ? 'The whole island wrote back.' : 'Finish a stop to keep its stamp and read the reply.'
   showDialog('Stamp book', `<div class="summary"><span>${line}</span><strong>${completed} of ${route.length}</strong></div><div class="album">` +
     route.map((stop, index) => `<button class="collectible ${earned(stop) ? 'earned' : ''}" data-action="postcard" data-index="${index}">
-      ${stamp(index)}<b>${stop.place}</b><small>${earned(stop) ? 'Read reply' : totalAt(stop) + ' of ' + stop.deliveries.length}</small></button>`).join('') + '</div>', true)
+      ${stamp(index)}<b>${stop.place}</b><small>${earned(stop) ? 'Read reply' : totalAt(stop) + ' of ' + stop.deliveries.length}</small></button>`).join('') + '</div>' +
+    button('daily','Daily postmarks · ' + journey.days.length,'calendar','link'), true)
 }
 function showPostcard(index) {
   const stop = route[index]
@@ -48,8 +49,9 @@ function showSettings() {
   function setting(key, text) {
     return `<label class="setting">${text}<input type="checkbox" data-setting="${key}" ${journey[key] ? 'checked' : ''}></label>`
   }
-  showDialog('Settings', setting('sound','Sound effects') + setting('motion','Animate outgoing mail') + setting('writing','Hide suggested pieces') +
-    `<p>Type your own code in any gap. On a keyboard, use Enter to send a single line or Ctrl + Enter for several lines.</p><p>Your letters, drafts and stamps stay in this browser. You can replay any delivery from the route map.</p>`)
+  showDialog('Settings', setting('sound','Sound effects') + setting('motion','Mail, sorting and picture animations') + setting('writing','Hide suggested pieces') +
+    `<p>Press Enter to send a single line or Ctrl + Enter (Command + Enter on Mac) for several lines.</p>
+    ${button('saves','Save progress or transfer JSON','save','link')}`)
 }
 function explain(reveal = false) {
   const sample = prepare(current,current.answer).source
@@ -69,6 +71,11 @@ function hint() {
 }
 
 const actions = {
+  ...backupActions,
+  ...workbenchActions,
+  ...practiceActions,
+  ...sorterActions,
+  ...studioActions,
   map: showMap,
   album: showAlbum,
   postcard: element => showPostcard(Number(element.dataset.index)),
@@ -102,7 +109,7 @@ const actions = {
 }
 document.addEventListener('click', event => {
   const element = event.target.closest('button[data-action]')
-  if (!element || pending) return
+  if (!element || !journey || pending) return
   actions[element.dataset.action](element)
 })
 dialog.addEventListener('click', event => {
@@ -114,12 +121,15 @@ dialog.addEventListener('change', event => {
   if (!key) return
   journey[key] = event.target.checked
   applyPreferences()
-  if (key === 'writing' && !won) {
+  if (key === 'motion') {
+    if (!journey.motion) sortAnimation?.finish()
+    updatePlayback()
+  }
+  if (key === 'writing' && !won && journey.mode === 'route') {
     visibleChoices = !!current.pieces && !journey.writing
     renderWorkbench()
   }
   if (key === 'sound') clickSound()
   save()
 })
-applyPreferences()
-renderLesson()
+progressStore.open().then(restoreJourney)

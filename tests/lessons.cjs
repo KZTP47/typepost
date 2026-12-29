@@ -1,29 +1,10 @@
 // Test the exact worker and pinned browser runtime used in the published game.
-const fs = require('node:fs')
-const path = require('node:path')
-const { Worker } = require('node:worker_threads')
-const { once } = require('node:events')
+const {read, start} = require('./helpers/checker.cjs')
 const assert = require('node:assert/strict')
-const read = file => fs.readFileSync(path.join(__dirname, '../game', file + '.js'), 'utf8')
-require('../game/vendor/checker.js')
 const { route, prepare } = Function(['route','coast','rail','town','night'].map(read).join('\n') + '\nreturn {route,prepare}')()
 const guides = Function(read('walkthroughs') + '\nreturn walkthroughs')()
 const dialogue = Function(read('letters') + '\nreturn kitLines')()
-const worker = new Worker(`
-  const {parentPort} = require('node:worker_threads')
-  global.self = global
-  global.process = undefined
-  self.postMessage = data => parentPort.postMessage(data)
-  parentPort.on('message', data => self.onmessage({data}));
-  ${checkerSource}
-  ${read('checker-worker')}
-  startChecker()
-`, {eval:true})
-async function verify(task) {
-  worker.postMessage(task)
-  const [result] = await once(worker,'message')
-  return result
-}
+const {verify, stop} = start()
 async function run() {
   let wrong = 0, correct = 0, failed = 0
   assert.ok(route.length, 'The route needs at least one stop')
@@ -65,4 +46,4 @@ async function run() {
   console.log({correct, wrong, failed})
   assert.equal(failed, 0)
 }
-run().catch(error => {console.error(error);process.exitCode = 1}).finally(()=>worker.terminate())
+run().catch(error => {console.error(error);process.exitCode = 1}).finally(stop)
